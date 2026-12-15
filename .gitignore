@@ -1,0 +1,51 @@
+*.key
+*.pem
+*.seed
+.env
+.env.*
+node_modules/
+vendor/
+*.db
+*.log
+.DS_Store
+
+# Private keys and secrets
+*.key
+*.pem
+*.seed
+.env
+.env.*
+.web-token
+**/.web-token
+
+# Wallet secrets and runtime data
+**/wallet.json
+**/wallet*.json
+pqc-network/data/
+pqc-chain/chain.json*
+pqc-chain/pos-registry.json
+
+# Binary files
+pqc-ca/pqcca
+pqc-chain/pqc-chain
+pqc-network/node
+pqc-network/pqc-node
+pqc-network/pqc-wallet
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+
+# Backups
+*.backup
+*.backup*
+*.bak
+*.before-*
+*.audit-backup*
+*.backup-*
+**/.autopatch-backup-*/
+
+# Temporary files
+*.log
+*.tmp

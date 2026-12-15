@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>PQC Infrastructure · Control Center</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--panel:#111b2d;--panel2:#0e1728;--line:#24334c;--text:#eaf1ff;--muted:#91a2bd;--blue:#77aaff;--cyan:#6ed7e7;--green:#57d6a2;--amber:#f0bd68;--red:#ff7f8d}*{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 460px at 75% -10%,#1b3156 0%,transparent 62%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}.layout{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{background:#0b1425;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;gap:11px;align-items:center;padding:0 7px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(145deg,#83c3ff,#746cff);display:grid;place-items:center;color:#071225;font-weight:900;font-size:19px}.brand b{letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:11px}.navlabel{color:#7185a4;font-size:10px;font-weight:800;letter-spacing:.14em;padding:0 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:none;color:#aab9d1;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;font:inherit;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#192a46;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--blue)}.ico{width:19px;color:#8fb6f7;text-align:center}.sidefoot{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--muted);font-size:11px}.sidefoot b{display:block;color:var(--text);margin-bottom:4px}.main{min-width:0;padding:24px clamp(14px,3vw,38px) 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.crumb{font-size:12px;color:var(--muted)}.env{font-size:10px;color:#f5ce89;border:1px solid #735b30;background:#322817;border-radius:30px;padding:6px 10px;font-weight:800;letter-spacing:.05em}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:18px}.heading h1{font-size:25px;line-height:1.2;margin:0 0 5px;letter-spacing:-.03em}.sub{color:var(--muted)}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.card{background:linear-gradient(155deg,#121f34,#101a2b);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;box-shadow:0 10px 28px #0002}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.statnum{font-size:28px;font-weight:800;letter-spacing:-.04em;margin:10px 0 3px}.statnote{font-size:11px;color:var(--muted)}.staticon{width:29px;height:29px;border-radius:9px;background:#1d3151;display:grid;place-items:center;color:var(--blue)}.cols{grid-template-columns:minmax(0,1.4fr) minmax(270px,.9fr)}.cardtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.cardtitle h2{font-size:14px;margin:0}.muted{color:var(--muted)}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:4px 8px;font-size:10px;font-weight:800;white-space:nowrap}.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.ok{background:#12372f;color:var(--green)}.warn{background:#3a2d19;color:var(--amber)}.bad{background:#3b2029;color:var(--red)}.neutral{background:#1b2b46;color:#a3bce6}.banner{border:1px solid #66512d;background:#2b2418;border-radius:12px;padding:12px 14px;color:#e9cb92;margin:0 0 15px}.banner strong{display:block;color:#ffe0a3;font-size:12px;margin-bottom:3px}.banner span{font-size:11px}.banner.good{border-color:#286b58;background:#12332c;color:#b5f3dd}.banner.good strong{color:#caffeb}.banner.error{border-color:#7c3945;background:#351d26;color:#ffd2d8}.section{display:none}.section.active{display:block}.btn{border:1px solid #355078;background:#172b4a;color:#eaf2ff;padding:9px 13px;border-radius:9px;cursor:pointer;font:inherit}.btn:hover{background:#203a61}.btn.primary{background:#3978d9;border-color:#5592ef;color:white}.btn.danger{border-color:#793e4b;background:#3a2029;color:#ffd4da}.btn:disabled{opacity:.5;cursor:not-allowed}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:13px}.input,.search,textarea{background:#0b1629;border:1px solid var(--line);border-radius:9px;padding:10px 11px;color:var(--text);font:inherit;min-width:0;outline:none}.input:focus,.search:focus,textarea:focus{border-color:#649ce9}.search{flex:1;min-width:180px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:11px;color:var(--muted);font-weight:700}.field input[type=file]{font-size:12px}.field textarea{min-height:88px;resize:vertical}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:640px}th{text-align:left;color:#8295b3;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:11px 9px;border-bottom:1px solid #1d2b43;font-size:12px;vertical-align:top}tr:last-child td{border-bottom:0}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#c4d4ee;overflow-wrap:anywhere}.kv{display:grid;grid-template-columns:145px 1fr;gap:9px 13px;font-size:12px}.kv div:nth-child(odd){color:var(--muted)}.stack{display:grid;gap:9px}.step{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:10px;background:#0e192c}.stepnum{width:24px;height:24px;flex:none;border-radius:8px;background:#20385d;color:#a9caff;display:grid;place-items:center;font-size:11px;font-weight:800}.step b{font-size:12px;display:block;margin-bottom:2px}.step small{color:var(--muted);font-size:11px}.footnote{color:#7185a5;font-size:10px;margin-top:12px}.toast{position:fixed;right:18px;bottom:18px;max-width:min(460px,calc(100vw - 36px));background:#183c35;border:1px solid #2f806c;color:#c8ffec;padding:11px 14px;border-radius:10px;box-shadow:0 10px 30px #0008;display:none;z-index:10}.toast.show{display:block}.tokenbox{display:flex;gap:8px;align-items:center;max-width:440px}.tokenbox input{width:100%;min-width:100px}.hidden{display:none!important}.empty{padding:26px;text-align:center;color:var(--muted)}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tag{font-size:10px;color:#91a2bd;border:1px solid var(--line);padding:3px 7px;border-radius:7px}.state{display:flex;align-items:center;gap:8px}.state:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.state.green{color:var(--green)}.state.amber{color:var(--amber)}
+@media(max-width:980px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+/* Phone layout: fixed bottom navigation, safe areas, large touch targets. */
+@media(max-width:700px){
+ html{scroll-padding-bottom:90px}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .layout{display:block;min-height:100dvh}
+ .side{position:fixed;z-index:20;left:0;right:0;bottom:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid #30415d;background:rgba(9,17,31,.96);backdrop-filter:blur(16px);display:block}
+ .brand,.navlabel,.sidefoot{display:none}
+ .nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible}
+ .nav button{min-width:0;white-space:normal;justify-content:center;flex-direction:column;gap:3px;padding:7px 2px;border-radius:10px;font-size:10px;line-height:1.15;text-align:center}
+ .nav button.active{box-shadow:inset 0 2px var(--blue)}
+ .ico{width:auto;font-size:17px;line-height:1.1}
+ .main{padding:14px 12px 22px}
+ .top{margin-bottom:15px;align-items:flex-start;flex-direction:column;gap:6px}
+ .env{font-size:9px}
+ .heading{align-items:stretch;flex-direction:column;gap:10px;margin-bottom:13px}
+ .heading h1{font-size:22px}
+ .heading>.btn{width:100%}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .card{padding:12px;border-radius:13px}
+ .statnum{font-size:23px}
+ .stathead{font-size:11px;gap:5px}
+ .statnote{font-size:10px}
+ .cols{grid-template-columns:minmax(0,1fr);gap:10px}
+ .toolbar{align-items:stretch}
+ .toolbar>*{min-height:44px}
+ .toolbar .input{flex:1 1 100%;width:100%}
+ .btn{min-height:44px;padding:11px 13px;touch-action:manipulation}
+ .field{margin:10px 0}
+ .field label{font-size:12px}
+ .input,textarea,.search{font-size:16px;min-height:44px;width:100%}
+ .field textarea{min-height:110px}
+ .field input[type=file]{font-size:13px;max-width:100%;padding:8px}
+ .formrow{grid-template-columns:1fr}
+ .kv{grid-template-columns:minmax(95px,.8fr) minmax(0,1.2fr);gap:8px 10px;overflow-wrap:anywhere}
+ .cardtitle{align-items:flex-start}
+ .tablewrap{overflow:visible}
+ table{min-width:0;width:100%}
+ thead{display:none}
+ tbody{display:grid;gap:9px}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#0d182a}
+ tbody td{display:block;min-width:0;padding:5px 2px;border:0;font-size:11px;overflow-wrap:anywhere}
+ tbody td:first-child{font-weight:800;color:#dce8fb}
+ tbody td:last-child{grid-column:1/-1}
+ .empty{padding:18px 8px}
+ .banner{padding:11px 12px}
+ .toast{left:12px;right:12px;bottom:calc(82px + env(safe-area-inset-bottom));max-width:none}
+ #connect,#forget{flex:1}
+}
+@media(max-width:380px){
+ .nav button{font-size:9px}
+ .stats{gap:7px}
+ .statnum{font-size:20px}
+ .kv{grid-template-columns:1fr}
+ .kv div:nth-child(odd){font-weight:700;margin-top:5px}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+ <div class="brand"><div class="logo">P</div><div><b>PQC INFRASTRUCTURE</b><small>Local control console</small></div></div>
+ <div class="navlabel">УПРАВЛЕНИЕ</div>
+ <nav class="nav">
+  <button class="active" data-tab="overview"><span class="ico">◫</span>Обзор</button>
+  <button data-tab="chain"><span class="ico">⛓</span>Блокчейн</button>
+  <button data-tab="validators"><span class="ico">⬡</span>Валидаторы</button>
+  <button data-tab="pos"><span class="ico">◈</span>PoS / Стейкинг</button>
+  <button data-tab="certs"><span class="ico">▤</span>Сертификаты</button>
+  <button data-tab="audit"><span class="ico">≋</span>Аудит</button>
+  <button data-tab="network"><span class="ico">⌘</span>Сеть / BFT</button>
+<button data-tab="wallet"><span class="ico">◈</span>Wallet</button>
+ </nav>
+ <div class="sidefoot"><b>Локальный режим</b>Сервер слушает только 127.0.0.1. Не публикуйте эту панель в Интернет.</div>
+</aside>
+<main class="main">
+ <div class="top"><div class="crumb">PQC Infrastructure / <span id="crumb">Обзор</span></div><div class="env">LOCAL · API AUTH REQUIRED</div></div>
+ <section class="card" style="margin-bottom:16px">
+  <div class="cardtitle"><h2>Подключение к локальному узлу</h2><span id="connState" class="pill warn">Требуется токен</span></div>
+  <div class="toolbar" style="margin:0"><input id="token" class="input" type="password" autocomplete="off" placeholder="Вставьте API token из Termux" aria-label="API token"><button class="btn" type="button" id="showToken" aria-label="Показать или скрыть токен">Показать</button><button class="btn primary" id="connect">Подключить</button><button class="btn" id="forget">Очистить</button></div>
+  <div class="footnote">Токен показывается при запуске сервера и сохраняется в файле <span class="mono">.web-token</span> с правами 0600. Он не отправляется во внешние сервисы.</div>
+ </section>
+ <section id="overview" class="section active">
+  <div class="heading"><div><h1>Центр управления</h1><div class="sub">Состояние локального PQC-узла и реестра</div></div><button class="btn" id="refresh">↻ Обновить</button></div>
+  <div id="statusBanner" class="banner"><strong>Нет соединения с узлом</strong><span>Вставьте API token и нажмите «Подключить».</span></div>
+  <div class="grid stats">
+   <div class="card"><div class="stathead"><span>Блоки цепочки</span><span class="staticon">▦</span></div><div class="statnum" id="sBlocks">—</div><div class="statnote">Читается из chain.json</div></div>
+   <div class="card"><div class="stathead"><span>Валидатор</span><span class="staticon">⬡</span></div><div class="statnum" id="sValidator">—</div><div class="statnote" id="sValidatorNote">Статус авторизации</div></div>
+   <div class="card"><div class="stathead"><span>Целостность</span><span class="staticon">✓</span></div><div class="statnum" id="sIntegrity">—</div><div class="statnote">Хеши и ML-DSA подписи</div></div>
+   <div class="card"><div class="stathead"><span>Криптография</span><span class="staticon">⌁</span></div><div class="statnum" style="font-size:22px">ML-DSA-65</div><div class="statnote">FIPS 204</div></div>
+  </div>
+  <div class="grid cols">
+   <div class="card"><div class="cardtitle"><h2>Последние блоки</h2><button class="btn" data-go="chain">Открыть цепочку</button></div><div id="recentBlocks" class="empty">Подключите узел для загрузки данных.</div></div>
+   <div class="card"><div class="cardtitle"><h2>Возможности</h2><span class="tag">реальный API</span></div><div class="stack">
+    <div class="step"><div class="stepnum">✓</div><div><b>Проверка цепочки</b><small>Хеши, подписи, последовательность блоков</small></div></div>
+    <div class="step"><div class="stepnum">✓</div><div><b>Авторизация validator-001</b><small>Root-подписанный сертификат и локальный ключ</small></div></div>
+    <div class="step"><div class="stepnum">✓</div><div><b>Регистрация сертификатов</b><small>Проверка leaf → intermediate → root и запись события</small></div></div>
+    <div class="step"><div class="stepnum">…</div><div><b>Распределённая сеть</b><small>7 узлов и BFT пока не реализованы</small></div></div>
+   </div></div>
+  </div>
+ </section>
+ <section id="chain" class="section">
+  <div class="heading"><div><h1>Блокчейн</h1><div class="sub">Просмотр, проверка и добавление подписанных записей</div></div><button class="btn primary" id="verify">Проверить цепочку</button></div>
+  <div id="chainResult" class="banner hidden"></div>
+  <div class="grid cols">
+   <div class="card"><div class="cardtitle"><h2>Блоки</h2><span id="chainCount" class="tag">—</span></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Время</th><th>Данные</th><th>Hash</th><th>Подпись</th></tr></thead><tbody id="chainRows"><tr><td colspan="5" class="empty">Нет данных</td></tr></tbody></table></div></div>
+   <div class="card"><div class="cardtitle"><h2>Новая запись</h2><span class="pill warn">Требует авторизации</span></div><div class="field"><label for="blockData">Текст события</label><textarea id="blockData" maxlength="4096" placeholder="Например: SERVICE_HEALTH_CHECK"></textarea></div><button class="btn primary" id="addBlock">Подписать и добавить блок</button><div class="footnote">Сервер отклонит запись, если локальный node.key не соответствует авторизованному сертификату.</div></div>
+  </div>
+ </section>
+ <section id="validators" class="section">
+  <div class="heading"><div><h1>Валидаторы</h1><div class="sub">Авторизация идентичности через Root CA</div></div></div>
+  <div class="grid cols">
+   <div class="card"><div class="cardtitle"><h2>Текущая авторизация</h2><span id="valPill" class="pill warn">Не проверена</span></div><div class="kv"><div>Идентификатор</div><div id="valID">—</div><div>Алгоритм</div><div>ML-DSA-65</div><div>Блок авторизации</div><div id="valBlock">—</div><div>Проверка цепочки</div><div id="valIntegrity">—</div><div>Режим</div><div id="valMode">—</div></div></div>
+   <div class="card"><div class="cardtitle"><h2>Авторизовать валидатор</h2><span class="tag">Root certificate only</span></div><div class="field"><label for="validatorCert">validator-cert.pem</label><input id="validatorCert" type="file" accept=".pem,application/x-pem-file"></div><div class="field"><label for="rootCert">root-cert.pem</label><input id="rootCert" type="file" accept=".pem,application/x-pem-file"></div><button class="btn primary" id="authorize">Проверить и записать авторизацию</button><div class="footnote">Приватный Root key не загружается. Сервер использует локальный node.key для проверки совпадения публичного ключа.</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="cardtitle"><h2>Целевая сеть</h2><span class="pill neutral">Проектное значение</span></div><div class="kv"><div>Целевые валидаторы</div><div>7</div><div>Целевой кворум</div><div>5 из 7 (проектная модель)</div><div>Текущая реализация</div><div>Один локальный валидатор; BFT не реализован</div></div></div>
+ </section>
+
+ <section id="pos" class="section">
+  <div class="heading">
+   <div><h1>Proof of Stake</h1><div class="sub">Реестр валидаторов и состояние стейкинга</div></div>
+   <button class="btn primary" id="posRefresh">↻ Обновить PoS</button>
+  </div>
+  <div id="posBanner" class="banner">
+   <strong>Ожидание данных</strong><span>Подключите локальный узел.</span>
+  </div>
+  <div class="grid stats">
+   <div class="card"><div class="stathead">Всего валидаторов</div><div class="statnum" id="posTotal">—</div><div class="statnote">Записи в реестре</div></div>
+   <div class="card"><div class="stathead">Активные</div><div class="statnum" id="posActive">—</div><div class="statnote">Статус ACTIVE</div></div>
+   <div class="card"><div class="stathead">Ожидают активации</div><div class="statnum" id="posPending">—</div><div class="statnote">Статус PENDING</div></div>
+   <div class="card"><div class="stathead">Зарегистрированы</div><div class="statnum" id="posRegistered">—</div><div class="statnote">Статус REGISTERED</div></div>
+  </div>
+  <div class="grid cols">
+   <div class="card">
+    <div class="cardtitle"><h2>Параметры реестра</h2><span class="tag" id="posVersion">—</span></div>
+    <div class="kv">
+     <div>Текущая эпоха</div><div id="posEpoch">—</div>
+     <div>Активный стейк</div><div id="posStake">—</div>
+     <div>Ожидающий стейк</div><div id="posPendingStake">—</div>
+     <div>Файл реестра</div><div class="mono" id="posFile">—</div>
+     <div>Консенсус</div><div id="posConsensus">—</div>
+    </div>
+   </div>
+   <div class="card">
+    <div class="cardtitle"><h2>Параметры протокола</h2><span class="tag">PoS</span></div>
+    <div class="kv">
+     <div>Монета</div><div>PQC</div>
+     <div>Точность</div><div>8 знаков</div>
+     <div>Минимальный стейк</div><div>1 000 PQC</div>
+     <div>Длительность слота</div><div>120 секунд</div>
+     <div>Длительность эпохи</div><div>14 дней</div>
+     <div>Комитет</div><div>100 валидаторов (цель)</div>
+    </div>
+    <div class="footnote">Это параметры проекта, а не подтверждение работающего консенсуса.</div>
+   </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+   <div class="cardtitle"><h2>Реестр валидаторов</h2><span class="tag" id="posRowsCount">0 записей</span></div>
+   <div class="tablewrap">
+    <table>
+     <thead><tr><th>ID</th><th>Статус</th><th>Стейк PQC</th><th>Доступно PQC</th><th>Ожидает PQC</th><th>Активация</th></tr></thead>
+     <tbody id="posRows"><tr><td colspan="6" class="empty">Нет данных</td></tr></tbody>
+    </table>
+   </div>
+  </div>
+  <div class="banner" style="margin-top:14px">
+   <strong>Операции пока отключены</strong>
+   <span>Регистрация, внесение и вывод стейка, начисление наград и BFT-голосование ещё не подключены к веб-интерфейсу. Эта вкладка пока только читает реестр.</span>
+  </div>
+ </section>
+
+ <section id="certs" class="section">
+  <div class="heading"><div><h1>Сертификаты</h1><div class="sub">Реестр событий выдачи в chain.json</div></div><button class="btn" id="loadCerts">Обновить список</button></div>
+  <div class="grid cols">
+   <div class="card"><div class="cardtitle"><h2>Зарегистрированные сертификаты</h2></div><div class="tablewrap"><table><thead><tr><th>Блок</th><th>Fingerprint SHA-256</th><th>Алгоритм подписи</th></tr></thead><tbody id="certRows"><tr><td colspan="3" class="empty">Нет данных</td></tr></tbody></table></div></div>
+   <div class="card"><div class="cardtitle"><h2>Регистрация сертификата</h2><span class="pill warn">Требует валидатора</span></div><div class="field"><label for="leafCert">Клиентский сертификат</label><input id="leafCert" type="file" accept=".pem"></div><div class="field"><label for="intermediateCert">Intermediate CA</label><input id="intermediateCert" type="file" accept=".pem"></div><div class="field"><label for="registerRootCert">Root CA</label><input id="registerRootCert" type="file" accept=".pem"></div><button class="btn primary" id="registerCert">Проверить и зарегистрировать</button><div class="footnote">Проверка выполняется сервером. Root private key не нужен и не должен загружаться.</div></div>
+  </div>
+ </section>
+ <section id="audit" class="section">
+  <div class="heading"><div><h1>Журнал аудита</h1><div class="sub">События, извлечённые из текущей цепочки</div></div><button class="btn" id="loadAudit">Обновить журнал</button></div>
+  <div class="card"><div class="tablewrap"><table><thead><tr><th>Блок</th><th>Время</th><th>Тип</th><th>Событие</th><th>Hash</th></tr></thead><tbody id="auditRows"><tr><td colspan="5" class="empty">Нет данных</td></tr></tbody></table></div></div>
+ </section>
+ 
+<section id="wallet" class="section">
+  <div class="panel">
+    <h2>◈ PQC Wallet</h2>
+    <p class="muted">Постквантовый кошелёк ML-DSA-65</p>
+    <div id="walletStatus" class="notice">Проверка состояния кошелька...</div>
+    <button id="walletRefresh" type="button">Обновить статус</button>
+  </div>
+
+  <div class="panel">
+    <h3>Создать кошелёк</h3>
+    <label for="walletCreatePassword">Пароль (не менее 12 символов)</label>
+    <input id="walletCreatePassword" type="password" minlength="12" autocomplete="new-password">
+    <label for="walletCreateConfirm">Повторите пароль</label>
+    <input id="walletCreateConfirm" type="password" minlength="12" autocomplete="new-password">
+    <button id="walletCreate" type="button">Создать кошелёк</button>
+  </div>
+
+  <div class="panel">
+    <h3>Разблокировать / адрес</h3>
+    <label for="walletPassword">Пароль кошелька</label>
+    <input id="walletPassword" type="password" autocomplete="off">
+    <button id="walletAddress" type="button">Получить адрес</button>
+    <div id="walletAddressResult" class="mono"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Подписать транзакцию</h3>
+    <label for="walletTo">Адрес получателя (64 hex-символа)</label>
+    <input id="walletTo" type="text" maxlength="64" spellcheck="false">
+    <label for="walletAmount">Сумма</label>
+    <input id="walletAmount" type="number" min="1" step="1">
+    <label for="walletNonce">Nonce</label>
+    <input id="walletNonce" type="number" min="0" step="1" value="1">
+    <button id="walletSign" type="button">Подписать</button>
+    <textarea id="walletTransaction" rows="8" readonly placeholder="Подписанная транзакция появится здесь"></textarea>
+  </div>
+
+  <div class="panel">
+    <h3>Проверить транзакцию</h3>
+    <textarea id="walletVerifyInput" rows="8" placeholder="Вставьте JSON транзакции"></textarea>
+    <button id="walletVerify" type="button">Проверить подпись</button>
+    <div id="walletVerifyResult"></div>
+  </div>
+
+  <div class="panel">
+    <h3>Результат операции</h3>
+    <pre id="walletOutput">Ожидание операции...</pre>
+  </div>
+
+  <p class="muted">
+    Важно: подписание формирует транзакцию, но не отправляет её в сеть
+    и не включает в блокчейн. Баланс и история пока не подключены к консенсусу.
+  </p>
+</section>
+
+<section id="network" class="section">
+  <div class="heading"><div><h1>Сеть и BFT</h1><div class="sub">Планируемая распределённая архитектура</div></div></div>
+  <div class="banner"><strong>Распределённый консенсус пока не реализован</strong><span>Текущая chain.json — локальный файл одного узла. Интерфейс не имитирует соединения, кворум или репликацию.</span></div>
+  <div class="grid cols"><div class="card"><div class="cardtitle"><h2>Целевая конфигурация</h2><span class="tag">design target</span></div><div class="statnum">7</div><div class="sub">Валидаторов</div><div class="statnum">5 / 7</div><div class="sub">Проектный кворум</div></div><div class="card"><div class="cardtitle"><h2>Что требуется разработать</h2></div><div class="stack"><div class="step"><div class="stepnum">1</div><div><b>Peer authentication</b><small>Взаимная аутентификация узлов</small></div></div><div class="step"><div class="stepnum">2</div><div><b>BFT protocol</b><small>Раунды, кворумы, защита от equivocation/replay</small></div></div><div class="step"><div class="stepnum">3</div><div><b>Replicated storage</b><small>Транзакционная БД и восстановление</small></div></div></div></div></div>
+ </section>
+</main></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);let connected=false;let currentStatus=null;
+ const token=()=> $('token').value.trim();
+ function toast(msg,bad=false){const t=$('toast');t.textContent=msg;t.style.background=bad?'#3b2029':'#183c35';t.style.borderColor=bad?'#793e4b':'#2f806c';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3600)}
+ async function api(path,opts={}){if(!token())throw new Error('Сначала введите API token');const headers=new Headers(opts.headers||{});headers.set('Authorization','Bearer '+token());if(opts.body&&!(opts.body instanceof FormData))headers.set('Content-Type','application/json');const res=await fetch(path,{...opts,headers});let data;try{data=await res.json()}catch{throw new Error('Сервер вернул некорректный ответ ('+res.status+')')}if(!res.ok)throw new Error(data.error||('HTTP '+res.status));return data}
+ function setConnected(ok,msg){connected=ok;$('connState').textContent=ok?'Подключено':'Нет соединения';$('connState').className='pill '+(ok?'ok':'warn');if(msg)$('statusBanner').innerHTML='<strong></strong><span></span>';$('statusBanner').querySelector('strong').textContent=ok?'Узел подключён':'Нет соединения с узлом';$('statusBanner').querySelector('span').textContent=msg||'Введите API token и подключитесь.';$('statusBanner').className='banner '+(ok?'good':'')}
+ function nav(tab){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===tab));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));$('crumb').textContent=({overview:'Обзор',chain:'Блокчейн',validators:'Валидаторы',certs:'Сертификаты',audit:'Аудит',network:'Сеть / BFT',pos:'PoS / Стейкинг'})[tab]||tab;if(tab==='chain')loadChain();if(tab==='pos')loadPOS();if(tab==='certs')loadCerts();if(tab==='audit')loadAudit()}
+ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.tab)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.go)));
+ async function loadStatus(){const s=await api('/api/status');currentStatus=s;$('sBlocks').textContent=s.blocks;$('sValidator').textContent=s.authorization_valid?s.validator_id:'Нет';$('sValidatorNote').textContent=s.authorization_valid?'Авторизован с блока '+s.authorized_from_block:'Нет доверенной авторизации';$('sIntegrity').textContent=s.integrity_valid?'VALID':'ERROR';$('sIntegrity').style.color=s.integrity_valid?'var(--green)':'var(--red)';$('valID').textContent=s.validator_id||'Не авторизован';$('valBlock').textContent=s.authorization_valid?s.authorized_from_block:'—';$('valIntegrity').textContent=s.integrity_valid?'VALID':'INVALID';$('valMode').textContent=s.mode;$('valPill').textContent=s.authorization_valid?'Авторизован':'Не авторизован';$('valPill').className='pill '+(s.authorization_valid?'ok':'warn');setConnected(true,s.message||'Связь с локальным узлом установлена.');}
+ async function loadChain(){const d=await api('/api/chain');$('chainCount').textContent=d.blocks.length+' блоков';const rows=d.blocks.slice().reverse().map(b=>`<tr><td>${b.index}</td><td>${new Date(b.timestamp*1000).toLocaleString()}</td><td class="mono">${esc(b.data)}</td><td class="mono">${esc((b.hash||'').slice(0,18))}…</td><td><span class="pill ${b.authorized?'ok':'neutral'}">${b.authorized?'AUTH':'SIGNATURE OK'}</span></td></tr>`).join('');$('chainRows').innerHTML=rows||'<tr><td colspan="5" class="empty">Цепочка пуста</td></tr>';$('recentBlocks').innerHTML=rows?`<div class="tablewrap"><table><thead><tr><th>#</th><th>Данные</th><th>Статус</th></tr></thead><tbody>${d.blocks.slice(-5).reverse().map(b=>`<tr><td>${b.index}</td><td class="mono">${esc(b.data.slice(0,80))}</td><td><span class="pill ${b.authorized?'ok':'neutral'}">${b.authorized?'AUTH':'VALID'}</span></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Нет блоков</div>';}
+
+ async function loadPOS(){
+  const banner=$('posBanner');
+  try{
+   const [st,list]=await Promise.all([
+    api('/api/pos/status'),
+    api('/api/pos/validators')
+   ]);
+   $('posTotal').textContent=st.validators_total;
+   $('posActive').textContent=st.validators_active;
+   $('posPending').textContent=st.validators_pending;
+   $('posRegistered').textContent=st.validators_registered;
+   $('posEpoch').textContent=st.epoch_initialized?st.epoch:'Ещё не начата';
+   $('posStake').textContent=st.active_stake_pqc+' PQC';
+   $('posPendingStake').textContent=st.pending_stake_pqc+' PQC';
+   $('posVersion').textContent=esc(st.protocol_version);
+   $('posFile').textContent=esc(st.registry_file);
+   $('posConsensus').textContent=st.consensus_status==='not_implemented'?'Не реализован':'Неизвестно';
+   const rows=list.validators||[];
+   $('posRowsCount').textContent=rows.length+' записей';
+   $('posRows').innerHTML=rows.length?rows.map(v=>`
+    <tr>
+     <td class="mono">${esc(v.id)}</td>
+     <td><span class="pill ${v.status==='ACTIVE'?'ok':v.status==='PENDING'?'warn':'neutral'}">${esc(v.status)}</span></td>
+     <td>${esc(v.stake_pqc)}</td>
+     <td>${esc(v.available_pqc)}</td>
+     <td>${esc(v.pending_stake_pqc)}</td>
+     <td>${v.activate_at_epoch||'—'}</td>
+    </tr>`).join(''):'<tr><td colspan="6" class="empty">В реестре пока нет валидаторов</td></tr>';
+   banner.className='banner good';
+   banner.innerHTML='<strong>Реестр загружен</strong><span></span>';
+   banner.querySelector('span').textContent='Получены данные локального PoS-реестра. Эпоха: '+(st.epoch_initialized?st.epoch:'не инициализирована')+'.';
+  }catch(e){
+   banner.className='banner error';
+   banner.innerHTML='<strong>Не удалось загрузить PoS</strong><span></span>';
+   banner.querySelector('span').textContent=e.message;
+   throw e;
+  }
+ }
+
+ async function loadCerts(){const d=await api('/api/certificates');$('certRows').innerHTML=d.certificates.length?d.certificates.map(c=>`<tr><td>${c.block}</td><td class="mono">${esc(c.certificate_sha256)}</td><td>${esc(c.signature_algorithm)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">События регистрации не найдены</td></tr>'}
+ async function loadAudit(){const d=await api('/api/audit');$('auditRows').innerHTML=d.events.length?d.events.slice().reverse().map(e=>`<tr><td>${e.block}</td><td>${new Date(e.timestamp*1000).toLocaleString()}</td><td>${esc(e.type)}</td><td>${esc(e.summary)}</td><td class="mono">${esc((e.hash||'').slice(0,20))}…</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Журнал пуст</td></tr>'}
+ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ $('connect').onclick=async()=>{try{await loadStatus();await loadChain();await loadPOS();toast('Подключение успешно')}catch(e){setConnected(false,e.message);toast(e.message,true)}};
+ $('forget').onclick=()=>{$('token').value='';$('token').type='password';$('showToken').textContent='Показать';setConnected(false,'Токен очищен.');toast('Токен очищен')};
+ $('showToken').onclick=()=>{const visible=$('token').type==='password';$('token').type=visible?'text':'password';$('showToken').textContent=visible?'Скрыть':'Показать'};
+ $('refresh').onclick=async()=>{try{await loadStatus();await loadChain();await loadPOS();toast('Данные обновлены')}catch(e){toast(e.message,true)}};
+ $('verify').onclick=async()=>{try{const d=await api('/api/verify',{method:'POST',body:'{}'});$('chainResult').className='banner good';$('chainResult').innerHTML='<strong>Проверка пройдена</strong><span></span>';$('chainResult').querySelector('span').textContent=`Блоков: ${d.blocks}. Целостность: ${d.integrity_valid?'VALID':'INVALID'}. Авторизация: ${d.authorization_valid?'VALID':'не установлена'}.`;await loadStatus();await loadChain();toast('Проверка цепочки завершена')}catch(e){$('chainResult').className='banner error';$('chainResult').innerHTML='<strong>Проверка не пройдена</strong><span></span>';$('chainResult').querySelector('span').textContent=e.message;toast(e.message,true)}};
+ $('addBlock').onclick=async()=>{try{const data=$('blockData').value.trim();if(!data)throw new Error('Введите текст события');const d=await api('/api/blocks',{method:'POST',body:JSON.stringify({data})});$('blockData').value='';await loadStatus();await loadChain();toast('Блок '+d.block.index+' добавлен')}catch(e){toast(e.message,true)}};
+ $('authorize').onclick=async()=>{try{const cert=$('validatorCert').files[0],root=$('rootCert').files[0];if(!cert||!root)throw new Error('Выберите сертификат валидатора и Root certificate');const fd=new FormData();fd.append('certificate',cert);fd.append('root',root);await api('/api/validator/authorize',{method:'POST',body:fd});await loadStatus();await loadChain();toast('Авторизация валидатора записана')}catch(e){toast(e.message,true)}};
+ $('registerCert').onclick=async()=>{try{const cert=$('leafCert').files[0],inter=$('intermediateCert').files[0],root=$('registerRootCert').files[0];if(!cert||!inter||!root)throw new Error('Выберите все три PEM-сертификата');const fd=new FormData();fd.append('certificate',cert);fd.append('intermediate',inter);fd.append('root',root);await api('/api/certificates/register',{method:'POST',body:fd});await loadStatus();await loadCerts();toast('Сертификат зарегистрирован')}catch(e){toast(e.message,true)}};
+ $('posRefresh').onclick=()=>loadPOS().then(()=>toast('PoS обновлён')).catch(e=>toast(e.message,true));
+ $('loadCerts').onclick=()=>loadCerts().then(()=>toast('Реестр обновлён')).catch(e=>toast(e.message,true));$('loadAudit').onclick=()=>loadAudit().then(()=>toast('Журнал обновлён')).catch(e=>toast(e.message,true));
+ 
+// PQC Wallet UI
+const walletOutput = $('walletOutput');
+
+function walletShow(value) {
+  walletOutput.textContent = typeof value === 'string'
+    ? value : JSON.stringify(value, null, 2);
+}
+
+async function loadWallet() {
+  const status = $('walletStatus');
+  status.textContent = 'Загрузка...';
+  try {
+    const data = await api('/api/wallet/status');
+    status.textContent = data.exists
+      ? 'Кошелёк создан. Алгоритм: ' + (data.algorithm || 'не указан')
+      : 'Кошелёк ещё не создан.';
+  } catch (e) {
+    status.textContent = 'Не удалось получить статус: ' + e.message;
+  }
+}
+
+$('walletRefresh').addEventListener('click', loadWallet);
+
+$('walletCreate').addEventListener('click', async () => {
+  const password = $('walletCreatePassword').value;
+  const confirm = $('walletCreateConfirm').value;
+
+  if (password.length < 12) return walletShow('Пароль должен содержать не менее 12 символов.');
+  if (password !== confirm) return walletShow('Пароли не совпадают.');
+
+  try {
+    const data = await api('/api/wallet/create', {
+      method: 'POST',
+      body: JSON.stringify({password})
+    });
+    $('walletCreatePassword').value = '';
+    $('walletCreateConfirm').value = '';
+    walletShow(data);
+    await loadWallet();
+  } catch (e) {
+    walletShow('Ошибка создания: ' + e.message);
+  }
+});
+
+$('walletAddress').addEventListener('click', async () => {
+  const password = $('walletPassword').value;
+  if (!password) return walletShow('Введите пароль.');
+
+  try {
+    const data = await api('/api/wallet/address', {
+      method: 'POST',
+      body: JSON.stringify({password})
+    });
+    $('walletAddressResult').textContent = data.address || '';
+    walletShow(data);
+    $('walletPassword').value = '';
+  } catch (e) {
+    walletShow('Ошибка разблокировки: ' + e.message);
+  }
+});
+
+$('walletSign').addEventListener('click', async () => {
+  const password = $('walletPassword').value;
+  const to = $('walletTo').value.trim();
+  const amountText = $('walletAmount').value.trim();
+  const nonceText = $('walletNonce').value.trim();
+
+  if (!password) return walletShow('Введите пароль кошелька.');
+  if (!/^[0-9a-fA-F]{64}$/.test(to)) return walletShow('Адрес должен содержать 64 hex-символа.');
+  if (!/^[1-9][0-9]*$/.test(amountText)) return walletShow('Введите положительную целую сумму.');
+  if (!/^(0|[1-9][0-9]*)$/.test(nonceText)) return walletShow('Некорректный nonce.');
+
+  try {
+    const data = await api('/api/wallet/sign', {
+      method: 'POST',
+      body: JSON.stringify({
+        password,
+        to,
+        amount: amountText,
+        nonce: nonceText
+      })
+    });
+    $('walletPassword').value = '';
+    $('walletTransaction').value = JSON.stringify(data.transaction, null, 2);
+    walletShow(data);
+  } catch (e) {
+    walletShow('Ошибка подписи: ' + e.message);
+  }
+});
+
+$('walletVerify').addEventListener('click', async () => {
+  let transaction;
+  try {
+    transaction = JSON.parse($('walletVerifyInput').value);
+  } catch (_) {
+    return walletShow('Некорректный JSON транзакции.');
+  }
+
+  try {
+    const data = await api('/api/wallet/verify', {
+      method: 'POST',
+      body: JSON.stringify({transaction})
+    });
+    $('walletVerifyResult').textContent = data.valid
+      ? 'Подпись действительна'
+      : 'Подпись недействительна';
+    walletShow(data);
+  } catch (e) {
+    walletShow('Ошибка проверки: ' + e.message);
+  }
+});
+
+// Подключаем загрузку при выборе вкладки.
+document.querySelector('[data-tab="wallet"]').addEventListener('click', loadWallet);
+
+$('token').addEventListener('keydown',e=>{if(e.key==='Enter')$('connect').click()});
+})();
+</script>
+</body></html>
